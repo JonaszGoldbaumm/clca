@@ -221,7 +221,76 @@ contains
         status = 0
     end subroutine r_arr_1d_ceiling
 
-! 2D functions
+    function r_arr_1d_mean(arr, n, status) result(res) bind(C)
+        real(c_double), intent(in) :: arr(*)
+        integer(c_int), value :: n
+        integer(c_short), intent(out) :: status
+        real(c_double) :: res
+
+        res = sum(arr(1:n)) / real(n, c_double)
+        status = 0
+    end function r_arr_1d_mean
+
+    function r_arr_1d_norm2(arr, n, status) result(res) bind(C)
+        real(c_double), intent(in) :: arr(*)
+        integer(c_int), value :: n
+        integer(c_short), intent(out) :: status
+        real(c_double) :: res
+        integer :: i
+
+        res = 0.0_c_double
+        do i = 1, n
+            res = hypot(res, arr(i))
+        end do
+        status = 0
+    end function r_arr_1d_norm2
+
+    function r_arr_1d_var_sample(arr, n, status) result(res) bind(C)
+        real(c_double), intent(in) :: arr(*)
+        integer(c_int), value :: n
+        integer(c_short), intent(out) :: status
+        real(c_double) :: res, mean_val, diff
+        integer :: i
+
+        mean_val = sum(arr(1:n)) / real(n, c_double)
+        res = 0.0_c_double
+        do i = 1, n
+            diff = arr(i) - mean_val
+            res = res + diff * diff
+        end do
+        res = res / real(n - 1, c_double)
+        status = 0
+    end function r_arr_1d_var_sample
+
+    subroutine r_arr_1d_clamp_max(arr, n, max_val, res, status) bind(C)
+        real(c_double), intent(in) :: arr(*)
+        integer(c_int), value :: n
+        real(c_double), value :: max_val
+        real(c_double), intent(out) :: res(*)
+        integer(c_short), intent(out) :: status
+        integer :: i
+
+        do i = 1, n
+            res(i) = min(arr(i), max_val)
+        end do
+        status = 0
+    end subroutine r_arr_1d_clamp_max
+
+    subroutine r_arr_1d_clamp_min(arr, n, max_val, res, status) bind(C)
+        real(c_double), intent(in) :: arr(*)
+        integer(c_int), value :: n
+        real(c_double), value :: max_val
+        real(c_double), intent(out) :: res(*)
+        integer(c_short), intent(out) :: status
+        integer :: i
+
+        do i = 1, n
+            res(i) = max(arr(i), max_val)
+        end do
+        status = 0
+    end subroutine r_arr_1d_clamp_min
+
+! 2D procedures
 
     subroutine r_arr_2d_add_cols(arr, a, b, res, status) bind(C)
         real(c_double), intent(in) :: arr(a, b)
@@ -372,7 +441,4 @@ contains
         status = 0
 
     end subroutine r_arr_2d_div_rows
-
-    
-
 end module MathArray

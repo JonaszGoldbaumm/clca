@@ -29,12 +29,18 @@ jobs:
         uses: egor-tensin/setup-mingw@v3
         with:
           platform: x64
+      
+      - name: Setup MSVC Developer Command Prompt (amd64)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: amd64
 
       - name: Verify toolchains
         shell: pwsh
         run: |
           dotnet --info
           gfortran --version
+          Get-Command cl.exe
 
       - name: Build Fortran shared library
         shell: pwsh

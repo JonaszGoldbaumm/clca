@@ -17,6 +17,9 @@ System.Console.WriteLine($"r_arr_1d_sum_nobase:\t{MathBase.r_arr_1d_sum_nobase(s
 double[] a = [4.0, -4.0], res = [0,0];
 MathBase.r_arr_1d_abs(a, a.Length, res, out exitcode);
 System.Console.WriteLine($"{res[1]}");
+ulong val = 0;
+exitcode = (short)(MathBase.get_rdrand(out val) ? 0 : 1);
+System.Console.WriteLine($"rdrand:\t{val}\tExitcode: {exitcode}");
 // double[,] simple_matrix =
 // {
 //     {1.0,2.0,3.0},
@@ -122,5 +125,10 @@ public static class MathBase {
         CallingConvention = CallingConvention.Cdecl
     )]
     public static extern void r_arr_2d_sub_cols([In] double[] arr, int a, int b, [Out] double[] res, out short status);
+    [DllImport("MathBase.dll",
+        EntryPoint = "get_rdrand",
+        CallingConvention = CallingConvention.Cdecl
+    )]
+    public static extern bool get_rdrand(out ulong val);
 }
 
