@@ -441,4 +441,117 @@ contains
         status = 0
 
     end subroutine r_arr_2d_div_rows
+    
+    subroutine r_arr_2d_floor(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_short), intent(out) :: status
+        real(c_double), intent(out) :: res(a, b)
+
+        integer :: i, j
+        do i = 1, a
+            do j = 1, b
+                res(i, j) = floor(arr(i, j))
+            end do
+        end do
+        status = 0
+    end subroutine r_arr_2d_floor
+
+    subroutine r_arr_2d_ceiling(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_short), intent(out) :: status
+        real(c_double), intent(out) :: res(a, b)
+
+        integer :: i, j
+        do i = 1, a
+            do j = 1, b
+                res(i, j) = ceiling(arr(i, j))
+            end do
+        end do
+        status = 0
+    end subroutine r_arr_2d_ceiling
+
+    subroutine r_arr_2d_mean_cols(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_short), intent(out) :: status
+        real(c_double), intent(out) :: res(a)
+    
+        integer :: i
+        do i = 1, b
+            res(i) = sum(arr(1:a, i)) / real(b, c_double)
+        end do
+        status = 0
+    end subroutine r_arr_2d_mean_cols
+
+    subroutine r_arr_2d_mean_rows(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_short), intent(out) :: status
+        real(c_double), intent(out) :: res(a)
+    
+        integer :: i
+        do i = 1, a
+            res(i) = sum(arr(i, 1:b)) / real(a, c_double)
+        end do
+        status = 0
+    end subroutine r_arr_2d_mean_rows
+
+    subroutine r_arr_2d_min_rows(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_short), intent(out) :: status
+        real(c_double), intent(out) :: res(a)
+
+        integer :: i
+    
+        do i = 1, a
+            res(i) = minval(arr(i, 1:b))
+        end do
+        status = 0
+    end subroutine r_arr_2d_min_rows
+
+    subroutine r_arr_2d_min_cols(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_short), intent(out) :: status
+        real(c_double), intent(out) :: res(a)
+
+        integer :: i
+    
+        do i = 1, b
+            res(i) = minval(arr(1:a, i))
+        end do
+        status = 0
+    end subroutine r_arr_2d_min_cols
+    
+    subroutine r_arr_2d_max_rows(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_short), intent(out) :: status
+        real(c_double), intent(out) :: res(a)
+
+        integer :: i
+        
+        do i = 1, a
+            res(i) = maxval(arr(i, 1:b))
+        end do
+        status = 0
+    end subroutine r_arr_2d_max_rows
+    
+    subroutine r_arr_2d_max_cols(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_short), intent(out) :: status
+        real(c_double), intent(out) :: res(a)
+
+        integer :: i
+        
+        do i = 1, b
+            res(i) = maxval(arr(1:a, i))
+        end do
+        status = 0
+    end subroutine r_arr_2d_max_cols
+    
 end module MathArray
