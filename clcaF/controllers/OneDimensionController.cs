@@ -21,7 +21,12 @@ namespace clacF.controllers
             new("Sqrt of sum (√+)", Operation1DTag.SqrtOfSum, 1),
             new("Nth root of sum (n√+)",Operation1DTag.NthrtOfSum),
             new("Floor (_)", Operation1DTag.Floor, 1),
-            new("Ceiling (‾)", Operation1DTag.Ceiling, 1)
+            new("Ceiling (‾)", Operation1DTag.Ceiling, 1),
+            new("Mean (avg)", Operation1DTag.Mean, 1),
+            new("Euclidean vector norm (norm2)", Operation1DTag.Norm2, 1),
+            new("Variance (var)", Operation1DTag.Var, 1),
+            new("Clamp Max (clmp(max))", Operation1DTag.ClampMax),
+            new("Clamp Min (clmp(min))", Operation1DTag.ClampMin)
             ];
 
         public OneDimensionController(Panel pnlOperationsList, GroupBox grpOperations, GroupBox inputsGroup, Label firstLabel, TextBox firstInput, Label secondLabel, TextBox secondInput, TextBox result, Button calculateBtn) : base(pnlOperationsList, grpOperations, inputsGroup, firstLabel, firstInput, secondLabel, secondInput, result, calculateBtn)
@@ -31,9 +36,6 @@ namespace clacF.controllers
         public override string DimensionName => "1D Array";
         public override void Initialize()
         {
-            _grpOperations.Text = "1D Array Operations";
-            _firstLabel.Text = "Array: ';' sep.";
-            _secondLabel.Text = "Scalar number";
             _pnlOperationsList.Controls.Clear();
             for (int i = 0; i < ops.Count; i++)
             {
@@ -50,7 +52,6 @@ namespace clacF.controllers
                 rdo.CheckedChanged += OnOperationCheckedChanged;
                 _pnlOperationsList.Controls.Add(rdo);
             }
-            SetActive(true);
             UpdateInputSlotsForSelectedOperation();
             RefreshAvailability();
         }
@@ -134,6 +135,17 @@ namespace clacF.controllers
                     case Operation1DTag.Ceiling:
                         res = new double[arr.Length];
                         library.Array1DCaller.Ceiling(arr, arr.Length, res, out exitcode);
+                        return res;
+                    case Operation1DTag.Mean: return [library.Array1DCaller.Mean(arr, arr.Length, out exitcode)];
+                    case Operation1DTag.Norm2: return [library.Array1DCaller.Norm2(arr, arr.Length, out exitcode)];
+                    case Operation1DTag.Var: return [library.Array1DCaller.VarSample(arr, arr.Length, out exitcode)];
+                    case Operation1DTag.ClampMax:
+                        res = new double[arr.Length];
+                        library.Array1DCaller.ClampMax(arr, arr.Length, b, res, out exitcode);
+                        return res;
+                    case Operation1DTag.ClampMin:
+                        res = new double[arr.Length];
+                        library.Array1DCaller.ClampMin(arr, arr.Length, b, res, out exitcode);
                         return res;
                     default:
                         exitcode = -2;
@@ -248,6 +260,8 @@ namespace clacF.controllers
             if (active)
             {
                 _grpOperations.Text = "1D Array Operations";
+                _firstLabel.Text = "Array: ';' sep.";
+                _secondLabel.Text = "Scalar number";
                 PopulateOperationsList();
                 UpdateInputSlotsForSelectedOperation();
                 RefreshAvailability();

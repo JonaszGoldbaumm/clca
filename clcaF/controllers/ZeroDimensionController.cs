@@ -25,9 +25,6 @@ namespace clacF.controllers
 
         override public void Initialize()
         {
-            _grpOperations.Text = "0D Operations";
-            _firstLabel.Text = "1st Number";
-            _secondLabel.Text = "2nd Number";
             _pnlOperationsList.Controls.Clear();
             for (int i = 0; i < ops.Count; i++)
             {
@@ -45,7 +42,6 @@ namespace clacF.controllers
                 radioButton.CheckedChanged += OnOperationCheckedChanged;
                 _pnlOperationsList.Controls.Add(radioButton);
             }
-            SetActive(true);
             UpdateInputSlotsForSelectedOperation();
             RefreshAvailability();
         }
@@ -182,6 +178,8 @@ namespace clacF.controllers
             if (active)
             {
                 _grpOperations.Text = "0D Operations";
+                _firstLabel.Text = "1st Number";
+                _secondLabel.Text = "2nd Number";
                 PopulateOperationsList();
                 UpdateInputSlotsForSelectedOperation();
                 RefreshAvailability();

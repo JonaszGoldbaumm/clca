@@ -11,9 +11,12 @@ namespace clacF.controllers
     }
     internal enum Operation1DTag 
     {
-        Add_nobase, Sub_nobase, Mul_nobase, Div_nobase, Abs, Antiabs, Min, Max, SqrtOfSum, NthrtOfSum, Floor, Ceiling
+        Add_nobase, Sub_nobase, Mul_nobase, Div_nobase, Abs, Antiabs, Min, Max, SqrtOfSum, NthrtOfSum, Floor, Ceiling, Mean, Norm2, Var, ClampMax, ClampMin
     }
-
+    internal enum Operation2DTag
+    {
+        Add_cols, Sub_cols, Mul_cols, Div_cols, Add_rows, Sub_rows, Mul_rows, Div_rows, Floor, Ceiling, Mean_cols, Mean_rows, Min_cols, Min_rows, Max_cols, Max_rows
+    }
     internal abstract class ADimensionController
     {
               

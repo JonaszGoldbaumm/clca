@@ -23,7 +23,47 @@ namespace library
             Environment.Exit(1);
         }
     }
-    
+
+    internal static class Methods
+    {
+        internal static double[] ToFotran2DArray(double[,] arr)
+        {
+            ArgumentNullException.ThrowIfNull(arr);
+            int rows = arr.GetLength(0);
+            int cols = arr.GetLength(1);
+            var res = new double[rows * cols];
+
+            int idx = 0;
+            for (int i = 0; i < cols; i++)
+            {
+                for (int j = 0; j < rows; j++)
+                {
+                    res[idx++] = arr[j, i];
+                }
+            }
+            return res;
+        }
+        public static double[,] FromFortran2DArray(double[] flat, uint rows, uint cols)
+        {
+            ulong expected = (ulong)(rows * cols);
+            if((ulong)flat.Length < expected)
+            {
+                throw new ArgumentException($"Flat memory of length ({flat.Length}) is smaller than expected size of an array!", nameof(flat));
+            }
+            var res = new double[rows, cols];
+
+            int idx = 0;
+            for (int i = 0; i < cols; i++)
+            {
+                for (int j = 0; j < rows; j++)
+                {
+                    res[j, i] = flat[idx++];
+                }
+            }
+            return res;
+        }
+    }
+
     internal abstract class LibraryCaller;
     internal class ScalarCaller : LibraryCaller
     {
@@ -106,5 +146,60 @@ namespace library
             EntryPoint = "r_arr_1d_ceiling",
             CallingConvention = CallingConvention.Cdecl)]
         public static extern void Ceiling([In] double[] array, int n, [Out] double[] res, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_1d_mean",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern double Mean([In] double[] array, int n, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_1d_norm2",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern double Norm2([In] double[] array, int n, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+                    EntryPoint = "r_arr_1d_var_sample",
+                    CallingConvention = CallingConvention.Cdecl)]
+        public static extern double VarSample([In] double[] array, int n, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_1d_clamp_max",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void ClampMax([In] double[] array, int n, double clamp, [Out] double[] res, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_1d_clamp_min",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void ClampMin([In] double[] array, int n, double clamp, [Out] double[] res, out short status);
+    }
+    internal class Array2DCaller : LibraryCaller
+    {
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_2d_add_cols",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void SumCols([In] double[] array, int a, int b, [Out] double[] res, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_2d_add_rows",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void SumRows([In] double[] array, int a, int b, [Out] double[] res, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_2d_sub_cols",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void SubCols([In] double[] array, int a, int b, [Out] double[] res, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_2d_sub_rows",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void SubRows([In] double[] array, int a, int b, [Out] double[] res, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_2d_mul_cols",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void MulCols([In] double[] array, int a, int b, [Out] double[] res, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_2d_mul_rows",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void MulRows([In] double[] array, int a, int b, [Out] double[] res, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_2d_div_cols",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void DivCols([In] double[] array, int a, int b, [Out] double[] res, out short status);
+        [DllImport($"{Constants.CalculatorDllName}",
+            EntryPoint = "r_arr_2d_div_rows",
+            CallingConvention = CallingConvention.Cdecl)]
+        public static extern void DivRows([In] double[] array, int a, int b, [Out] double[] res, out short status);
     }
 }

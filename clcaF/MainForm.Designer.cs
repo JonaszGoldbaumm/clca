@@ -123,15 +123,15 @@
             lblDimension.AutoSize = true;
             lblDimension.Location = new Point(20, 42);
             lblDimension.Name = "lblDimension";
-            lblDimension.Size = new Size(86, 15);
+            lblDimension.Size = new Size(94, 15);
             lblDimension.TabIndex = 1;
-            lblDimension.Text = "Dimension (D):";
+            lblDimension.Text = "Operation types:";
             // 
             // cmbDimensions
             // 
             cmbDimensions.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbDimensions.FormattingEnabled = true;
-            cmbDimensions.Location = new Point(110, 38);
+            cmbDimensions.Location = new Point(120, 38);
             cmbDimensions.Name = "cmbDimensions";
             cmbDimensions.Size = new Size(110, 23);
             cmbDimensions.TabIndex = 2;
@@ -141,7 +141,7 @@
             grpOperations.Controls.Add(pnlOperationsList);
             grpOperations.Location = new Point(20, 76);
             grpOperations.Name = "grpOperations";
-            grpOperations.Size = new Size(200, 434);
+            grpOperations.Size = new Size(255, 434);
             grpOperations.TabIndex = 3;
             grpOperations.TabStop = false;
             grpOperations.Text = "0D Operations";
@@ -151,7 +151,7 @@
             pnlOperationsList.AutoScroll = true;
             pnlOperationsList.Location = new Point(8, 22);
             pnlOperationsList.Name = "pnlOperationsList";
-            pnlOperationsList.Size = new Size(184, 406);
+            pnlOperationsList.Size = new Size(241, 406);
             pnlOperationsList.TabIndex = 0;
             // 
             // grpInputsAndResult
@@ -163,9 +163,9 @@
             grpInputsAndResult.Controls.Add(btnCalculate);
             grpInputsAndResult.Controls.Add(lblResult);
             grpInputsAndResult.Controls.Add(txtResult);
-            grpInputsAndResult.Location = new Point(240, 76);
+            grpInputsAndResult.Location = new Point(281, 76);
             grpInputsAndResult.Name = "grpInputsAndResult";
-            grpInputsAndResult.Size = new Size(269, 434);
+            grpInputsAndResult.Size = new Size(228, 434);
             grpInputsAndResult.TabIndex = 4;
             grpInputsAndResult.TabStop = false;
             grpInputsAndResult.Text = "0D Values & Result";
@@ -173,40 +173,40 @@
             // lblFirstNumber
             // 
             lblFirstNumber.AutoSize = true;
-            lblFirstNumber.Location = new Point(24, 286);
+            lblFirstNumber.Location = new Point(6, 286);
             lblFirstNumber.Name = "lblFirstNumber";
-            lblFirstNumber.Size = new Size(63, 15);
+            lblFirstNumber.Size = new Size(60, 15);
             lblFirstNumber.TabIndex = 0;
-            lblFirstNumber.Text = "Number 1:";
+            lblFirstNumber.Text = "First input";
             // 
             // txtFirstNumber
             // 
-            txtFirstNumber.Location = new Point(113, 283);
+            txtFirstNumber.Location = new Point(88, 283);
             txtFirstNumber.Name = "txtFirstNumber";
-            txtFirstNumber.Size = new Size(150, 23);
+            txtFirstNumber.Size = new Size(134, 23);
             txtFirstNumber.TabIndex = 0;
             // 
             // lblSecondNumber
             // 
             lblSecondNumber.AutoSize = true;
-            lblSecondNumber.Location = new Point(24, 320);
+            lblSecondNumber.Location = new Point(6, 320);
             lblSecondNumber.Name = "lblSecondNumber";
-            lblSecondNumber.Size = new Size(63, 15);
+            lblSecondNumber.Size = new Size(77, 15);
             lblSecondNumber.TabIndex = 1;
-            lblSecondNumber.Text = "Number 2:";
+            lblSecondNumber.Text = "Second input";
             // 
             // txtSecondNumber
             // 
-            txtSecondNumber.Location = new Point(113, 317);
+            txtSecondNumber.Location = new Point(88, 317);
             txtSecondNumber.Name = "txtSecondNumber";
-            txtSecondNumber.Size = new Size(150, 23);
+            txtSecondNumber.Size = new Size(134, 23);
             txtSecondNumber.TabIndex = 1;
             // 
             // btnCalculate
             // 
-            btnCalculate.Location = new Point(113, 352);
+            btnCalculate.Location = new Point(88, 352);
             btnCalculate.Name = "btnCalculate";
-            btnCalculate.Size = new Size(150, 28);
+            btnCalculate.Size = new Size(134, 28);
             btnCalculate.TabIndex = 2;
             btnCalculate.Text = "Calculate";
             btnCalculate.UseVisualStyleBackColor = true;
@@ -214,7 +214,7 @@
             // lblResult
             // 
             lblResult.AutoSize = true;
-            lblResult.Location = new Point(24, 400);
+            lblResult.Location = new Point(6, 400);
             lblResult.Name = "lblResult";
             lblResult.Size = new Size(42, 15);
             lblResult.TabIndex = 3;
@@ -222,10 +222,10 @@
             // 
             // txtResult
             // 
-            txtResult.Location = new Point(113, 397);
+            txtResult.Location = new Point(88, 397);
             txtResult.Name = "txtResult";
             txtResult.ReadOnly = true;
-            txtResult.Size = new Size(150, 23);
+            txtResult.Size = new Size(134, 23);
             txtResult.TabIndex = 3;
             txtResult.TabStop = false;
             // 
