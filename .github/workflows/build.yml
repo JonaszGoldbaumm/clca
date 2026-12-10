@@ -52,4 +52,4 @@ jobs:
         run: |
           cd clcaF
           dotnet restore
-          dotnet build --configuration $env:DOTNET_CONFIGURATION --no-restore
+          dotnet build --configuration $env:DOTNET_CONFIGURATION --no-restore -p:Platform="Any CPU"
