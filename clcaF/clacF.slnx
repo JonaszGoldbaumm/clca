@@ -1,3 +1,9 @@
 <Solution>
-  <Project Path="clacF.csproj" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="clacF.csproj">
+    <Platform Solution="Debug|*" Project="x64" />
+  </Project>
 </Solution>
