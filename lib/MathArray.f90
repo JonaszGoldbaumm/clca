@@ -553,5 +553,140 @@ contains
         end do
         status = 0
     end subroutine r_arr_2d_max_cols
-    
+
+    subroutine r_arr_2d_sqrt_sum_rows(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        real(c_double), intent(out) :: res(a)
+        integer(c_short), intent(out) :: status
+
+        integer :: i
+        real(c_double) :: s
+
+        status = 0
+        do i = 1, a
+            s = sum(arr(i, 1:b))
+            if (s < 0.0_c_double) then
+                res(i) = 0.0_c_double
+                status = -1
+                return
+            end if
+            res(i) = sqrt(s)
+        end do
+    end subroutine r_arr_2d_sqrt_sum_rows
+
+    subroutine r_arr_2d_sqrt_sum_cols(arr, a, b, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        real(c_double), intent(out) :: res(b)
+        integer(c_short), intent(out) :: status
+
+        integer :: j
+        real(c_double) :: s
+
+        status = 0
+        do j = 1, b
+            s = sum(arr(1:a, j))
+            if (s < 0.0_c_double) then
+                res(j) = 0.0_c_double
+                status = -1
+                return
+            end if
+            res(j) = sqrt(s)
+        end do
+    end subroutine r_arr_2d_sqrt_sum_cols
+
+    subroutine r_arr_2d_nthroot_sum_rows(arr, a, b, root_n, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_int), value :: root_n
+        real(c_double), intent(out) :: res(a)
+        integer(c_short), intent(out) :: status
+
+        integer :: i
+        real(c_double) :: s, exp_val
+
+        status = 0
+        exp_val = 1.0_c_double / real(root_n, c_double)
+
+        do i = 1, a
+            s = sum(arr(i, 1:b))
+            if (s < 0.0_c_double .and. mod(root_n, 2) == 0) then
+                res(i) = 0.0_c_double
+                status = -1
+                return
+            end if
+
+            if (s < 0.0_c_double) then
+                res(i) = -((-s) ** exp_val)
+            else
+                res(i) = s ** exp_val
+            end if
+        end do
+    end subroutine r_arr_2d_nthroot_sum_rows
+
+    subroutine r_arr_2d_nthroot_sum_cols(arr, a, b, root_n, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        integer(c_int), value :: root_n
+        real(c_double), intent(out) :: res(b)
+        integer(c_short), intent(out) :: status
+
+        integer :: j
+        real(c_double) :: s, exp_val
+
+        status = 0
+        exp_val = 1.0_c_double / real(root_n, c_double)
+
+        do j = 1, b
+            s = sum(arr(1:a, j))
+            if (s < 0.0_c_double .and. mod(root_n, 2) == 0) then
+                res(j) = 0.0_c_double
+                status = -1
+                return
+            end if
+
+            if (s < 0.0_c_double) then
+                res(j) = -((-s) ** exp_val)
+            else
+                res(j) = s ** exp_val
+            end if
+        end do
+    end subroutine r_arr_2d_nthroot_sum_cols
+
+    subroutine r_arr_2d_clamp_max(arr, a, b, max_val, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        real(c_double), value :: max_val
+        real(c_double), intent(out) :: res(a, b)
+        integer(c_short), intent(out) :: status
+
+        integer :: i, j
+
+        status = 0
+
+        do j = 1, b
+            do i = 1, a
+                res(i, j) = min(arr(i, j), max_val)
+            end do
+        end do
+    end subroutine r_arr_2d_clamp_max
+
+    subroutine r_arr_2d_clamp_min(arr, a, b, min_val, res, status) bind(C)
+        real(c_double), intent(in) :: arr(a, b)
+        integer(c_int), value :: a, b
+        real(c_double), value :: min_val
+        real(c_double), intent(out) :: res(a, b)
+        integer(c_short), intent(out) :: status
+
+        integer :: i, j
+
+        status = 0
+
+        do j = 1, b
+            do i = 1, a
+                res(i, j) = max(arr(i, j), min_val)
+            end do
+        end do
+    end subroutine r_arr_2d_clamp_min
 end module MathArray

@@ -10,7 +10,8 @@
         private ToolStripMenuItem exitToolStripMenuItem = null!;
         private ToolStripMenuItem helpToolStripMenuItem = null!;
         private ToolStripMenuItem aboutToolStripMenuItem = null!;
-
+        private ToolStripButton randomToolStripButton = null!;
+        private ToolStripButton seedToolStripButton = null!;
         private Label lblDimension = null!;
         private ComboBox cmbDimensions = null!;
 
@@ -45,6 +46,8 @@
             exitToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
             aboutToolStripMenuItem = new ToolStripMenuItem();
+            randomToolStripButton = new ToolStripButton();
+            seedToolStripButton = new ToolStripButton();
             lblDimension = new Label();
             cmbDimensions = new ComboBox();
             grpOperations = new GroupBox();
@@ -65,7 +68,11 @@
             // 
             // menuStripMain
             // 
-            menuStripMain.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem, helpToolStripMenuItem });
+            menuStripMain.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem, 
+                helpToolStripMenuItem,
+                randomToolStripButton,
+                seedToolStripButton
+            });
             menuStripMain.Location = new Point(0, 0);
             menuStripMain.Name = "menuStripMain";
             menuStripMain.Size = new Size(534, 24);
@@ -117,6 +124,26 @@
             aboutToolStripMenuItem.Size = new Size(126, 22);
             aboutToolStripMenuItem.Text = "About";
             aboutToolStripMenuItem.Click += aboutToolStripMenuItem_Click;
+            //
+            // randomToolStripButton
+            //
+            randomToolStripButton.Name = "randomToolStripButton";
+            randomToolStripButton.Size = new Size(22, 22);
+            randomToolStripButton.Text = "R";
+            randomToolStripButton.Alignment = ToolStripItemAlignment.Right;
+            randomToolStripButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            randomToolStripButton.ToolTipText = "Generate pseudorandom number";
+            randomToolStripButton.Click += randomToolStripButton_Click;
+            //
+            // seedToolStripButton
+            //
+            seedToolStripButton.Name = "seedToolStripButton";
+            seedToolStripButton.Size = new Size(22, 22);
+            seedToolStripButton.Text = "S";
+            seedToolStripButton.Alignment = ToolStripItemAlignment.Right;
+            seedToolStripButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            seedToolStripButton.ToolTipText = "Generate random number";
+            seedToolStripButton.Click += seedToolStripButton_Click;
             // 
             // lblDimension
             // 

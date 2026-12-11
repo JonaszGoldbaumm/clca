@@ -1,7 +1,7 @@
 using clacF.controllers;
-using library;
 using System.Globalization;
 using System.Runtime.InteropServices;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace clacF
 {
@@ -68,7 +68,7 @@ namespace clacF
         }
         private void ActivateDimension(string? dim)
         {
-            _controllers.TryGetValue(dim ?? String.Empty, out var next);
+            _controllers.TryGetValue(dim ?? System.String.Empty, out var next);
             foreach(var controller in _controllers.Values)
             {
                 if(!ReferenceEquals(controller, next))
@@ -118,10 +118,10 @@ namespace clacF
                 }
             } catch (DllNotFoundException ex)
             {
-                UhOh.CrashWithNoSurvivorsFromDll(this, ex);
+                library.UhOh.CrashWithNoSurvivorsFromDll(this, ex);
             } catch (BadImageFormatException ex)
             {
-                UhOh.CrashWithNoSurvivorsFromDll(this, ex);
+                library.UhOh.CrashWithNoSurvivorsFromDll(this, ex);
             }
             
         }
@@ -171,6 +171,86 @@ namespace clacF
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information
                 );
+        }
+        private void randomToolStripButton_Click(object? sender, EventArgs e)
+        {
+            ulong resN = 0;
+            try
+            {
+                if (!library.AssemblyCaller.GetRandom(out resN))
+                    MessageBox.Show(
+                        this,
+                        "Unable to generate random number!",
+                        "Random Generation Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                        );
+                else
+                {
+                    string resTxt = resN.ToString();
+                    try
+                    {
+                        Clipboard.SetText(resTxt, TextDataFormat.UnicodeText);
+                    }
+                    catch (ExternalException ex)
+                    {
+                        MessageBox.Show(
+                        text: $"Copy to clipboard unavailable. The following error has occured:\n{ex.ErrorCode}=>{ex.Message}",
+                        caption: "Copy Failed",
+                        buttons: MessageBoxButtons.OK,
+                        icon: MessageBoxIcon.Error
+                        );
+                    }
+                }
+            }
+            catch (DllNotFoundException ex)
+            {
+                library.UhOh.CrashWithNoSurvivorsFromDll(this, ex);
+            }
+            catch (BadImageFormatException ex)
+            {
+                library.UhOh.CrashWithNoSurvivorsFromDll(this, ex);
+            }
+        }
+        private void seedToolStripButton_Click(object? sender, EventArgs e)
+        {
+            ulong resN = 0;
+            try
+            {
+                if (!library.AssemblyCaller.GetSeed(out resN))
+                    MessageBox.Show(
+                        this,
+                        "Unable to generate random seed!",
+                        "Seed Generation Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                        );
+                else
+                {
+                    string resTxt = resN.ToString();
+                    try
+                    {
+                        Clipboard.SetText(resTxt, TextDataFormat.UnicodeText);
+                    }
+                    catch (ExternalException ex)
+                    {
+                        MessageBox.Show(
+                        text: $"Copy to clipboard unavailable. The following error has occured:\n{ex.ErrorCode}=>{ex.Message}",
+                        caption: "Copy Failed",
+                        buttons: MessageBoxButtons.OK,
+                        icon: MessageBoxIcon.Error
+                        );
+                    }
+                }
+            }
+            catch (DllNotFoundException ex)
+            {
+                library.UhOh.CrashWithNoSurvivorsFromDll(this, ex);
+            }
+            catch (BadImageFormatException ex)
+            {
+                library.UhOh.CrashWithNoSurvivorsFromDll(this, ex);
+            }
         }
     }
 }
