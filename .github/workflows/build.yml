@@ -1,4 +1,4 @@
-name: Build Clca check
+name: Build and Test Library & App
 
 on:
   push:
@@ -7,49 +7,83 @@ on:
       - "lib/**"
       - "clcaF/**"
   pull_request:
+    paths:
+      - "lib/**"
+      - "clcaF/**"
 
 permissions:
   contents: read
 
+env:
+  DOTNET_CONFIGURATION: Debug
+
 jobs:
-  build:
+  build-lib:
     runs-on: windows-latest
-    env:
-      DOTNET_CONFIGURATION: Debug
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Setup .NET 10 SDK
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: "10.0.x"
-
-      - name: Setup MinGW gfortran
-        uses: egor-tensin/setup-mingw@v3
+      - uses: actions/checkout@v7
+      - uses: egor-tensin/setup-mingw@v3
         with:
           platform: x64
-      
-      - name: Setup MSVC Developer Command Prompt (amd64)
-        uses: ilammy/msvc-dev-cmd@v1
+      - uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: amd64
+      - name: Build native library
+        shell: pwsh
+        run: ./lib/build.ps1
+      - name: Upload native library artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: native-lib
+          path: lib/*.dll
 
-      - name: Verify toolchains
+  test-lib:
+    needs: build-lib
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: egor-tensin/setup-mingw@v3
+        with:
+          platform: x64
+      - name: Download native library artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: native-lib
+          path: lib/
+          merge-multiple: true
+      - name: Run library tests
         shell: pwsh
         run: |
-          dotnet --info
-          gfortran --version
-          Get-Command cl.exe
+          cd ./lib
+          dotnet run test.cs
+          
 
-      - name: Build Fortran shared library
+  build-app:
+    needs: build-lib
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.x"
+      - name: Download native library artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: native-lib
+          path: lib/
+          merge-multiple: true
+      - name: Build WinForms solution
         shell: pwsh
         run: |
-          ./lib/build.ps1
-
-      - name: Restore and build solution
-        shell: pwsh
-        run: |
-          cd clcaF
-          dotnet restore
-          dotnet build --configuration $env:DOTNET_CONFIGURATION --no-restore -p:Platform="Any CPU"
+          Push-Location clcaF
+          try {
+            dotnet restore
+            dotnet build --configuration $env:DOTNET_CONFIGURATION --no-restore
+          } finally {
+            Pop-Location
+          }
+      # - name: Upload app build artifact
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: app-build
+      #     path: clcaF/**/bin/$env:DOTNET_CONFIGURATION/
